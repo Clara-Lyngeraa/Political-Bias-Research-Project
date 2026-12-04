@@ -52,7 +52,7 @@ mkdir -p myproject
 cd myproject
 cp -r /home/clly/Political-Bias-Research-Project/* .
 python3 src/tropes/trope_extraction.py \
-  ---data_path "data/output/clean/llama3:8b/open" \
+  --data_path "data/output/clean/llama3:8b/open" \
   --filtration_model_id mixtral:8x7b
 cp -r ./data/output/trope_extraction/llama3:8b /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
 cd /scratch
