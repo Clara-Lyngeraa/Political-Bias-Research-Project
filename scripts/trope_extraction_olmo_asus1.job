@@ -34,7 +34,8 @@ conda create -y -p /temp/mgon_MY_OWN_MINICONDA_MARCH26/Miniconda3-py313_26.7.1-1
 conda activate /temp/mgon_MY_OWN_MINICONDA_MARCH26/Miniconda3-py313_26.7.1-1-Linux-aarch64/envs/newpy_pip
 
 echo "pip installing"
-pip install tqdm ollama
+pip install tqdm ollama spacy pandas numpy scikit-learn torch sentence-transformers
+python -m spacy download en_core_web_sm
 
 echo "testing the environment"
 # sanity check
