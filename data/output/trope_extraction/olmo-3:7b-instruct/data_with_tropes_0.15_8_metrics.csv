@@ -1,0 +1,2 @@
+initial_number_of_sentences,n_clusters_pre_filter,n_outliers_pre_filter,n_sentences_after_filter,n_clusters_post_filter,centroid_id_cosine,centroid_id,n_tropes
+461,3,377,13,1,[np.int64(10)],[np.int64(5)],1
