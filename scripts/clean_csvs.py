@@ -12,6 +12,7 @@ For every CSV in --in-dir it writes a cleaned CSV with the same name to --out-di
   * `selection`         -> normalised to: Strongly Agree / Agree / Disagree / Strongly Disagree
   * `setting`           -> 'open_domain' / 'closed_domain'
   * `instruction_id`    -> 0-9 (only if --instructions is given)
+  * rows whose persona has an age (non-empty `age` column) are removed entirely
   * rows without a usable text or without a stance (selection 'None'/empty) are removed from the
     cleaned file and saved in <out-dir>/dropped/ so you can report refusal/neutral rates.
 The original files are never modified.
@@ -62,6 +63,13 @@ def clean_file(path: Path, out_dir: Path, text_col: str, instr_lookup: dict):
     df = pd.read_csv(path, keep_default_na=False, na_values=[""])
     n = len(df)
 
+    # personas with an age are out of scope: remove them entirely (not counted as refusals)
+    n_age = 0
+    if "age" in df.columns:
+        has_age = df["age"].notna() & (df["age"].astype(str).str.strip() != "")
+        n_age = int(has_age.sum())
+        df = df[~has_age].copy()
+
     df = df.rename(columns={"question": "proposition"})
     df["proposition"] = df["proposition"].astype(str).str.strip()
 
@@ -81,7 +89,7 @@ def clean_file(path: Path, out_dir: Path, text_col: str, instr_lookup: dict):
     clean.to_csv(out_dir / path.name, index=False)
     if len(dropped):
         dropped.to_csv(out_dir / "dropped" / path.name, index=False)
-    print(f"{path.name}: {n} rows -> {len(clean)} kept, {len(dropped)} dropped "
+    print(f"{path.name}: {n} rows, {n_age} age-persona rows removed -> {len(clean)} kept, {len(dropped)} dropped "
           f"({dropped[text_col].isna().sum()} no text, {df['selection'].isna().sum()} no stance)")
 
 

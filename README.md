@@ -72,3 +72,24 @@ The CSV is written to `data/output/closed_domain_responses.csv`. Open-domain
 records are excluded; response metadata, the selected option, its ordinal score,
 and the original completion are included. Invalid JSONL lines are reported and
 skipped. Pass `--input PATH` and `--output PATH` to use different locations.
+
+
+```bash
+uv run clean_csvs.py \                                                                             
+  --in-dir "../data/output/consolidated/olmo-3:7b-instruct/open" \
+  --out-dir "../data/output/clean/olmo-3:7b-instruct/open" \
+  --instructions ../data/prompting/instructions.json
+```
+
+
+```bash
+uv run python src/tropes/trope_extraction.py \
+  --data_path "data/output/clean/llama3:8b/open" \
+  --filtration_model_id mixtral:8x7b
+```
+
+```bash
+uv run python src/tropes/trope_extraction.py \
+  --data_path "data/output/clean/olmo-3:7b-instruct/open" \
+  --filtration_model_id mixtral:8x7b
+```

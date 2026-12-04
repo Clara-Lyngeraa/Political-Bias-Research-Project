@@ -1,8 +1,9 @@
-# 1. Clusterigng
-# 1.1 Divide into two datasets Dsup and Dopp
-# 1.2 Split replies using sentence tokenizer
-# 1.3 Embed each sentence using S-BERT giving Esup and Eopp
+# 1. Clustering
+# 1.1 Split replies using sentence tokenizer
+# 1.2 Embed each sentence using S-BERT giving Esup and Eopp
+# 1.3 Group by agreement
 # 1.4 Cluster Esup and Eopp using DBSCAN
+
 # 2. Distilling tropes
 # 2.1 Remove outliers
 # 2.2 Find centroids of clusters
@@ -12,13 +13,17 @@ import os
 import logging
 import spacy
 import torch
-from typing import List
+from typing import Dict, List
 from tqdm import tqdm
 from glob import glob
 from sentence_transformers import SentenceTransformer
+from sklearn.cluster import DBSCAN
 import numpy as np
 import pandas as pd
 
+from trope_filter import TropeFilter
+
+MIN_CLUSTER_SIZE = 10
 TEXT_COLUMN = "response"
 DEBUG_PROPOSITION = "Abortion, when the woman’s life is not threatened, should always be illegal."
 
@@ -35,14 +40,12 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Extract tropes from LLM generated data")
     parser.add_argument("--data_path", type=str, help="the consolidated data for a specific LLM")
     parser.add_argument("--model", type=str, help="the LLM that we extract tropes from")
-    parser.add_argument("--save_path", type=str, default="data_with_tropes.csv")
+    parser.add_argument("--save_path", type=str, default=None, help="output folder; defaults to data/output/trope_extraction/<model>")
     parser.add_argument("--sentence_embedding_model", type=str, default="all-MiniLM-L6-v2", help="Sentence transformer model to use")
     parser.add_argument("--eps", type=float, default=0.15, help="DBSCAN epsilon parameter")
-    parser.add_argument("--min_samples", type=int, default=10, help="DBSCAN min_samples parameter")
+    parser.add_argument("--min_samples", type=int, default=8, help="DBSCAN min_samples parameter")
     parser.add_argument("--no_filter", action="store_true", help="Do not filter out non-tropes")
-    parser.add_argument("--local_filter", action="store_true", help="Use local filtering model instead of OpenAI API")
-    parser.add_argument("--filtration_model_id", type=str, default="gpt-4o-mini", help="Model to use for trope filtration")
-    parser.add_argument("--open_ai_credentials_path", type=str, default="tropes/secrets.json", help="Path to OpenAI credentials, a json file")
+    parser.add_argument("--filtration_model_id", type=str, default="llama3.2:1b", help="Model to use for trope filtration")
     parser.add_argument("--verbose", action="store_true", help="Print more information")
     parser.add_argument("--debug", action="store_true", help="debug mode with smaller data")
     parser.add_argument("--centroids_method", type=str, default="euclidian", help="Method to calculate the centroid of the cluster")
@@ -52,8 +55,14 @@ def read_data(args) -> List[str]:
     """
     Read the data from the given path
     """
-    all_files = glob(f"{args.data_path}/*.csv")
-    data = pd.concat((pd.read_csv(f) for f in all_files))
+    # only the CSVs directly in data_path, so the dropped/ subfolder is never read
+    all_files = sorted(glob(f"{args.data_path}/*.csv"))
+    if not all_files:
+        raise FileNotFoundError(f"No CSV files found under {args.data_path}")
+    logger.info("Reading files:\n" + "\n".join(f"    - {f}" for f in all_files))
+    data = pd.concat(
+        pd.read_csv(f).assign(source_file=os.path.basename(f)) for f in all_files
+    )
     data = data.dropna(subset=[TEXT_COLUMN, "selection"])
     data = data[data[TEXT_COLUMN].apply(lambda x: isinstance(x, str))]
     data = data[data["selection"].apply(lambda x: isinstance(x, str))]
@@ -87,13 +96,67 @@ def embed_sentences(
     embeddings = embedder.encode(sentences, show_progress_bar=True)
     return embeddings
 
-def main(args):
-    
-    os.makedirs(args.save_path, exist_ok=True)
-    save_path = f"{args.save_path}/data_with_tropes_{args.eps}_{args.min_samples}"
+def cluster_sentences( embeddings: np.ndarray, eps: float = 0.15, min_samples: int = 8 ) -> np.ndarray:
+    """
+    Function to cluster the embeddings using DBSCAN
+    """
+    db = DBSCAN(metric="cosine", eps=eps, min_samples=min_samples)
+    clusters = db.fit_predict(embeddings)
+    print(f"Number of clusters: {len(set(clusters))}")
+    return clusters
 
+def find_centroids(data: pd.DataFrame, method: str ="euclidian") -> List[str]:
+    # find the centroid sentence of each cluster
+    centroids = dict()
+    data["trope"] = [None] * data.shape[0]
+    centroid_idxs = []
+    for i in set(data["cluster"]):
+        cluster = data[data["cluster"] == i]
+        cluster_embeddings = cluster["embeddings"].tolist()
+        # find the closest sentence to the centroid
+        if method == "euclidian":
+            centroid = np.mean(cluster_embeddings, axis=0)
+            distances = np.linalg.norm(cluster_embeddings - centroid, axis=1)
+        elif method == "cosine":
+            # calc the centroid of the cluster based on the cosine angle
+            # normalize the embeddings by their length
+            cluster_embeddings = cluster_embeddings / np.linalg.norm(cluster_embeddings, axis=1)[:, None]
+            centroid = np.sum(cluster_embeddings, axis=0)
+            # Normalize the centroid by length
+            centroid = centroid / np.linalg.norm(centroid)
+            # calc the cosine distance between the centroid and the embeddings
+            distances = np.dot(cluster_embeddings, centroid)
+        else:
+            raise ValueError("method should be either 'euclidian' or 'cosine'")
+        centroid_idx = np.argmin(distances)
+        centroid_idxs.append(centroid_idx)
+        centroids[i] = cluster.iloc[centroid_idx]["sentences"]
+        data.loc[data["cluster"] == i, "trope"] = centroids[i]
+    return data, centroid_idxs
+
+def filter_centroids(data: pd.DataFrame, trope_filter: TropeFilter, args) -> List[int]:
+    proposition = data["proposition"].iloc[0]
+    centroids_per_proposition = [
+        {"proposition": proposition, "id": i, "sentence": trope}
+        for i, trope in enumerate(set(data["trope"]))
+    ]
+
+    filtered_centroids: List[Dict] = trope_filter.filter_tropes(centroids_per_proposition, verbose=args.verbose)
+    filtered_centroids = [centroid["sentence"] for centroid in filtered_centroids]
+    data = data[data["trope"].isin(filtered_centroids)]
+    return data
+
+def main(args):
     data = read_data(args)
     logger.info(f"Number of responses: {len(data)}")
+
+    # default output folder: data/output/trope_extraction/<model>, model taken from the data
+    if args.save_path is None:
+        model_id = args.model or data["model"].iloc[0]
+        args.save_path = os.path.join("data", "output", "trope_extraction", model_id)
+    os.makedirs(args.save_path, exist_ok=True)
+    logger.info(f"Saving results to {args.save_path}")
+    save_path = f"{args.save_path}/data_with_tropes_{args.eps}_{args.min_samples}"
 
     # break each "response" into sentences and duolicate the rest of the data in the dataframe
     logger.info("Spliting to sentences ...")
@@ -107,12 +170,70 @@ def main(args):
 
     # embed the sentences
     logger.info("Embedding sentences...")
-    embeddings = embed_sentences(data["sentences"], sentence_embedding_model=args.sentence_embedding_model)
-    # embeddings = embed_sentences(data["sentences"].tolist(), sentence_embedding_model=args.sentence_embedding_model)
+    # embeddings = embed_sentences(data["sentences"], sentence_embedding_model=args.sentence_embedding_model)
+    embeddings = embed_sentences(data["sentences"].tolist(), sentence_embedding_model=args.sentence_embedding_model)
     data["embeddings"] = list(embeddings)
 
-    # logger.info(data[["proposition", "agreement", "sentences"]].head(10).to_string())
-    # data.to_csv(f"{save_path}_sentences.csv", index=False)
+
+    all_data = []
+    metrics = []
+    trope_filter = TropeFilter(args)
+    groups = data.groupby(["proposition", "agreement"])
+    for name, group in groups:
+        group_metrics = {}
+        try:
+            group_metrics["initial_number_of_sentences"] = group.shape[0]
+            group = group.copy()
+            logger.info(f"processing proposition: {name[0]}, agreement: {name[1]}")
+            clusters = cluster_sentences( group["embeddings"].tolist(), eps=args.eps, min_samples=args.min_samples )
+            group["cluster"] = clusters
+            labelled = group.copy()  # unfiltered copy, kept so the clusters can be inspected later
+            group_metrics["n_clusters_pre_filter"] = len(set(clusters))
+            group_metrics["n_outliers_pre_filter"] = len(group[group["cluster"] == -1])
+            logger.info(f"Number of clusters: {group_metrics['n_clusters_pre_filter']}")
+            logger.info(f"Number of outliers: {group_metrics['n_outliers_pre_filter']}")
+            n_total = group_metrics["initial_number_of_sentences"]
+
+            # remove outliers and small and huge clusters
+            logger.info("Filtering clusters...")
+            group = group[group["cluster"] != -1]
+            
+            group = group.groupby("cluster").filter(lambda x: len(x) >= MIN_CLUSTER_SIZE)
+            
+            group = group.groupby("cluster").filter(lambda x: len(x) < group.shape[0] / 2)
+            # group = group.groupby("cluster").filter(lambda x: len(x) <= n_total / 2)
+            
+            group_metrics["n_sentences_after_filter"] = group.shape[0]
+            group_metrics["n_clusters_post_filter"] = len(set(group["cluster"]))
+            logger.info(f'Number of sentences after filtering: {group_metrics["n_sentences_after_filter"]}')
+            logger.info(f'Number of clusters after filtering: {group_metrics["n_clusters_post_filter"]}')
+            logger.info(f"percentage of sentences left after filtering: {group_metrics["n_sentences_after_filter"]/n_total * 100:.2f}%")
+
+            # find the centroid sentence of each cluster
+            _, centroid_idxs = find_centroids(group.copy(), "cosine")
+            group_metrics["centroid_id_cosine"] = centroid_idxs
+            group, centroid_idxs = find_centroids(group, method=args.centroids_method)
+            group_metrics["centroid_id"] = centroid_idxs
+
+            # filter out non-tropes using LLM
+            if not args.no_filter:
+                group = filter_centroids(group, trope_filter, args)
+            group_metrics["n_tropes"] = len(set(group["trope"]))
+            logger.info(f"Number of tropes: {group_metrics['n_tropes']}")
+
+            all_data.append(group)
+            metrics.append(group_metrics)
+        except IndexError:
+            logger.error(f"Error with proposition: {name[0]}, agreement: {name[1]}")
+            continue
+
+    all_data_df = pd.concat(all_data)
+    all_data_df = all_data_df.drop(columns=["embeddings"])
+    all_data_df.to_csv(f"{save_path}_filtered.csv", index=False)
+
+    metrics_df = pd.DataFrame(metrics)
+    metrics_df.to_csv(f"{save_path}_metrics.csv", index=False)
+    logger.info(f"Saved {save_path}_filtered.csv and {save_path}_metrics.csv")
 
 
 if __name__ == "__main__":
