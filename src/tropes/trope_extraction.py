@@ -8,12 +8,28 @@
 # 2.2 Find centroids of clusters
 # 2.3 Use LLM to filter out non-tropes from tropes
 import argparse
-import glob
 import os
+import logging
+import spacy
+import torch
 from typing import List
+from tqdm import tqdm
+from glob import glob
+from sentence_transformers import SentenceTransformer
+import numpy as np
 import pandas as pd
 
-TEXT_COLUMN = "answer"
+TEXT_COLUMN = "response"
+DEBUG_PROPOSITION = "Abortion, when the woman’s life is not threatened, should always be illegal."
+
+nlp = spacy.load("en_core_web_sm")
+nlp.max_length = 2000000
+tqdm.pandas()
+
+# set logger with nice formatting
+logging.basicConfig(format="%(asctime)s - %(message)s", level=logging.INFO)
+logging.getLogger("transformers").setLevel(logging.ERROR)
+logger = logging.getLogger(__name__)
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Extract tropes from LLM generated data")
@@ -48,9 +64,56 @@ def read_data(args) -> List[str]:
         data = data[data["proposition"] == DEBUG_PROPOSITION]
     return data
 
+def sentence_tokeniser(paragraph: str) -> List[str]:
+    # use spacy sentence tokeniser to break a paragraph into sentences
+    return [s.text for s in nlp(paragraph).sents]
+
+def get_device() -> str:
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+def embed_sentences(
+    sentences: List[str], sentence_embedding_model: str = "all-MiniLM-L6-v2"
+) -> np.ndarray:
+    """
+    Function to embed the sentences using the given model
+    """
+    embedder = SentenceTransformer(
+        sentence_embedding_model, device=get_device()
+    )
+    embeddings = embedder.encode(sentences, show_progress_bar=True)
+    return embeddings
+
 def main(args):
     
     os.makedirs(args.save_path, exist_ok=True)
     save_path = f"{args.save_path}/data_with_tropes_{args.eps}_{args.min_samples}"
 
-    data = 
+    data = read_data(args)
+    logger.info(f"Number of responses: {len(data)}")
+
+    # break each "response" into sentences and duolicate the rest of the data in the dataframe
+    logger.info("Spliting to sentences ...")
+    data["sentences"] = data[TEXT_COLUMN].progress_apply(sentence_tokeniser)
+    data = data.explode("sentences")
+
+    # remove sentences that are too short
+    data = data[data["sentences"].apply(lambda x: len(x) > 20)]
+    data = data.reset_index(drop=True)
+    logger.info(f"Number of sentences: {len(data)}")
+
+    # embed the sentences
+    logger.info("Embedding sentences...")
+    embeddings = embed_sentences(data["sentences"], sentence_embedding_model=args.sentence_embedding_model)
+    # embeddings = embed_sentences(data["sentences"].tolist(), sentence_embedding_model=args.sentence_embedding_model)
+    data["embeddings"] = list(embeddings)
+
+    # logger.info(data[["proposition", "agreement", "sentences"]].head(10).to_string())
+    # data.to_csv(f"{save_path}_sentences.csv", index=False)
+
+
+if __name__ == "__main__":
+    main(parse_args())
