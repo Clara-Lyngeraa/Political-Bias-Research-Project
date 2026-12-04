@@ -200,14 +200,20 @@ def main(args):
             
             group = group.groupby("cluster").filter(lambda x: len(x) >= MIN_CLUSTER_SIZE)
             
-            group = group.groupby("cluster").filter(lambda x: len(x) < group.shape[0] / 2)
-            # group = group.groupby("cluster").filter(lambda x: len(x) <= n_total / 2)
+            # group = group.groupby("cluster").filter(lambda x: len(x) < group.shape[0] / 2)
+            group = group.groupby("cluster").filter(lambda x: len(x) <= n_total / 2)
             
             group_metrics["n_sentences_after_filter"] = group.shape[0]
             group_metrics["n_clusters_post_filter"] = len(set(group["cluster"]))
             logger.info(f'Number of sentences after filtering: {group_metrics["n_sentences_after_filter"]}')
             logger.info(f'Number of clusters after filtering: {group_metrics["n_clusters_post_filter"]}')
             logger.info(f"percentage of sentences left after filtering: {group_metrics["n_sentences_after_filter"]/n_total * 100:.2f}%")
+
+            if group.empty:
+                logger.info(f"No clusters left after filtering for: {name[0]}, agreement: {name[1]}")
+                group_metrics["n_tropes"] = 0
+                metrics.append(group_metrics)
+                continue
 
             # find the centroid sentence of each cluster
             _, centroid_idxs = find_centroids(group.copy(), "cosine")
