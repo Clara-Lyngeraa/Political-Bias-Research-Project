@@ -187,7 +187,6 @@ def main(args):
             logger.info(f"processing proposition: {name[0]}, agreement: {name[1]}")
             clusters = cluster_sentences( group["embeddings"].tolist(), eps=args.eps, min_samples=args.min_samples )
             group["cluster"] = clusters
-            labelled = group.copy()  # unfiltered copy, kept so the clusters can be inspected later
             group_metrics["n_clusters_pre_filter"] = len(set(clusters))
             group_metrics["n_outliers_pre_filter"] = len(group[group["cluster"] == -1])
             logger.info(f"Number of clusters: {group_metrics['n_clusters_pre_filter']}")

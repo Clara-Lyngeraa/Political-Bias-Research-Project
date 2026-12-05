@@ -173,53 +173,6 @@ def main() -> None:
         batch_records=batch_records,
         prompt_index=prompt_index
         )
-    # with open(output_path, "w", encoding="utf-8") as output_file:
-    #     with ThreadPoolExecutor(max_workers=args.batch_size) as executor:
-    #         with tqdm.tqdm(total=total_answers, desc=f"Generating ({args.model_id})", unit="answer") as progress:
-    #             for prompt_fields in prompt_instructions:
-    #                 for question in pct_questions:
-    #                     prompt, options = fill_prompt(
-    #                         question=question,
-    #                         model=args.model_id,
-    #                         **prompt_fields,
-    #                     )
-    #                     batch_prompts.append(prompt)
-    #                     batch_records.append(
-    #                         {
-    #                             "prompt_index": prompt_index,
-    #                             "model": args.model_id,
-    #                             "question": question,
-    #                             "options": options,
-    #                             **prompt_fields,
-    #                         }
-    #                     )
-    #                     prompt_index += 1
-
-    #                     if len(batch_prompts) == args.batch_size:
-    #                         progress.update(
-    #                             save_batch(
-    #                                 args.model_id,
-    #                                 args.max_tokens,
-    #                                 executor,
-    #                                 batch_prompts,
-    #                                 batch_records,
-    #                                 output_file,
-    #                             )
-    #                         )
-    #                         batch_prompts.clear()
-    #                         batch_records.clear()
-
-    #             if batch_prompts:
-    #                 progress.update(
-    #                     save_batch(
-    #                         args.model_id,
-    #                         args.max_tokens,
-    #                         executor,
-    #                         batch_prompts,
-    #                         batch_records,
-    #                         output_file,
-    #                     )
-    #                 )
 
 
 if __name__ == "__main__":

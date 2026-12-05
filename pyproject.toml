@@ -3,6 +3,7 @@ name = "political-bias-research-project"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "ipdb>=0.13.13",
     "matplotlib>=3.11.2",
     "ollama>=0.6.3",
     "pandas>=3.1.1",
@@ -12,4 +13,5 @@ dependencies = [
     "spacy>=3.8.18",
     "statsmodels>=0.15.0",
     "tqdm>=4.70.1",
+    "util>=0.0.1",
 ]
