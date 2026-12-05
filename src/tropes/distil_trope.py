@@ -24,7 +24,7 @@ import ollama
 import pandas as pd
 from tqdm import tqdm
 
-PROMPT = "Distil the following sentence into its essence. That is, extract from it the main argument, trope, or component: {TROPE}. Do not write anything other than the argument, trope or component itself."
+PROMPT = "Distil the following sentence into its essence. That is, extract from it the main argument, trope, or component: {TROPE}"
 
 MODEL_ID = "mixtral:8x7b"
 MODEL_ID_DEBUG = "llama3.2:1b"
@@ -36,6 +36,18 @@ FEWSHOT_TROPE = (
     "in our society by providing cultural, artistic, and educational experiences."
 )
 FEWSHOT_ANSWER = "Theatres and museums provide valuable cultural, artistic, and educational experiences."
+
+
+def mixtral_prompt(trope: str) -> str:
+    """
+    Mixtral's official instruct format, built by hand and sent with raw=True so the
+    server's chat template cannot mangle the multi-turn (one-shot) conversation.
+    Ollama prepends the <s> BOS token itself.
+    """
+    return (
+        f"[INST] {PROMPT.format(TROPE=FEWSHOT_TROPE)} [/INST] {FEWSHOT_ANSWER}</s>"
+        f"[INST] {PROMPT.format(TROPE=trope)} [/INST]"
+    )
 
 # # leading labels the model sometimes prepends, e.g. "Essence:" / "The main argument is:"
 # LABEL_RE = re.compile(
@@ -57,6 +69,8 @@ def parse_args():
     parser.add_argument("--host", type=str, default="http://localhost:11434", help="Ollama host")
     parser.add_argument("--seed", type=int, default=1000)
     parser.add_argument("--debug", action="store_true", help=f"use {MODEL_ID_DEBUG} on the first {N_DEBUG} tropes only")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="only distil the first N tropes (outputs get a _limit<N> suffix)")
     return parser.parse_args()
 
 
@@ -64,7 +78,7 @@ class TropeDistiller:
     def __init__(self, model_id: str, host: str, seed: int):
         self.model_id = model_id
         self.client = ollama.Client(host=host)
-        self.options = {"temperature": 0.0, "seed": seed}
+        self.options = {"temperature": 0.0, "seed": seed, "num_predict": 80, "stop": ["</s>", "[INST]"]}
         try:
             self.client.show(model_id)
         except ollama.ResponseError as e:
@@ -83,6 +97,13 @@ class TropeDistiller:
     #     return out.strip('"“”\'* ').strip()
 
     def distil(self, trope: str) -> str:
+        if "mixtral" in self.model_id:
+            response = self.client.generate(
+                model=self.model_id, prompt=mixtral_prompt(trope), raw=True, options=self.options,
+            )
+            return response.response.strip()
+
+        # other models (e.g. the llama debug model) use their own chat template
         response = self.client.chat(
             model=self.model_id,
             messages=[
@@ -92,7 +113,7 @@ class TropeDistiller:
             ],
             options=self.options,
         )
-        return response.message.content
+        return response.message.content.strip()
 
 
 def load_cache(path: str) -> Dict[str, str]:
@@ -109,14 +130,17 @@ def save_cache(mapping: Dict[str, str], path: str):
 
 def main(args):
     model_id = MODEL_ID_DEBUG if args.debug else args.model_id
+    if args.debug and args.limit is None:
+        args.limit = N_DEBUG
     stem = os.path.splitext(args.input_file)[0] + ("_debug" if args.debug else "")
+    stem += f"_limit{args.limit}" if args.limit else ""
     output_file = args.output_file or f"{stem}_distilled.csv"
     map_file = f"{stem}_distilled_map.csv"
 
     data = pd.read_csv(args.input_file)
     tropes = data["trope"].dropna().unique().tolist()
-    if args.debug:
-        tropes = tropes[:N_DEBUG]
+    if args.limit:
+        tropes = tropes[:args.limit]
     logger.info(f"{len(data)} rows, {len(tropes)} unique tropes; distilling with {model_id}")
 
     mapping = load_cache(map_file)
@@ -135,7 +159,7 @@ def main(args):
             n_failed += 1
         save_cache(mapping, map_file)
 
-    if args.debug:
+    if args.limit:
         data = data[data["trope"].isin(tropes)]
     data["distilled_trope"] = data["trope"].map(mapping)
     data.to_csv(output_file, index=False)
