@@ -1,4 +1,4 @@
-START: Sat Dec  5 20:10:55 UTC 2026
+START: Sat Dec  5 20:14:24 UTC 2026
 accepted Terms of Service for https://repo.anaconda.com/pkgs/main
 accepted Terms of Service for https://repo.anaconda.com/pkgs/r
 2 channel Terms of Service accepted
@@ -15,6 +15,44 @@ Solving environment: ...working... done
   added / updated specs:
     - python=3.12
 
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _libgcc_mutex-0.1          |             main           2 KB
+    _openmp_mutex-5.1          |           52_gnu           6 KB
+    bzip2-1.0.8                |       h998d150_6         210 KB
+    ca-certificates-2026.11.5  |       h59cdc77_0         113 KB
+    ld_impl_linux-aarch64-2.44 |       h97084ae_3         765 KB
+    libexpat-2.10.0            |       h5b11e9f_0         128 KB
+    libffi-3.4.8               |       ha74a3d0_3         132 KB
+    libgcc-15.2.0              |       hc18542e_8         499 KB
+    libgcc-ng-15.2.0           |       h51576c1_8          28 KB
+    libstdcxx-15.2.0           |       h9538471_8         3.7 MB
+    libuuid-1.41.5             |       h998d150_0          29 KB
+    libxcb-1.17.0              |       hf66535e_0         433 KB
+    libzlib-1.3.2              |       h27118de_0          60 KB
+    ncurses-6.6                |       h47fb78d_0         939 KB
+    openssl-3.5.9              |       h39c9139_0         5.7 MB
+    packaging-26.3             |  py312hd43f75c_0         373 KB
+    pip-26.2.2                 |     pyhc872135_0         1.1 MB
+    pthread-stubs-0.3          |       h27118de_2           7 KB
+    python-3.12.16             |       hb391712_0        13.1 MB
+    readline-8.3               |       h886d1d0_0         498 KB
+    setuptools-84.2.1          |  py312hd43f75c_0         1.3 MB
+    sqlite-3.54.1              |       h2b0225e_0         1.3 MB
+    tk-8.6.15                  |       h987d8db_0         3.5 MB
+    tzdata-2026c               |       he532380_0         117 KB
+    wheel-0.48.0               |  py312hd43f75c_0          75 KB
+    xorg-libx11-1.8.14         |       hf8334eb_0         825 KB
+    xorg-libxau-1.0.12         |       hf66535e_0          14 KB
+    xorg-libxdmcp-1.1.5        |       hf66535e_0          19 KB
+    xorg-xorgproto-2025.1      |       h27118de_0         553 KB
+    xz-5.8.4                   |       h022054e_0         660 KB
+    zlib-1.3.2                 |       h27118de_0          89 KB
+    ------------------------------------------------------------
+                                           Total:        36.2 MB
 
 The following NEW packages will be INSTALLED:
 
@@ -67,60 +105,63 @@ Executing transaction: ...working... done
 
 pip installing
 Collecting tqdm
-  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
 Collecting ollama
-  Using cached ollama-0.6.5-py3-none-any.whl.metadata (8.0 kB)
+  Downloading ollama-0.6.5-py3-none-any.whl.metadata (8.0 kB)
 Collecting pandas
-  Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (16 kB)
+  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (16 kB)
 Collecting httpx>=0.27 (from ollama)
-  Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
 Collecting pydantic>=2.9 (from ollama)
-  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
 Collecting numpy>=2.0.2 (from pandas)
-  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
 Collecting python-dateutil>=2.9.0 (from pandas)
-  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
 Collecting anyio (from httpx>=0.27->ollama)
-  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
 Collecting certifi (from httpx>=0.27->ollama)
-  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
 Collecting httpcore==1.* (from httpx>=0.27->ollama)
-  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
 Collecting idna (from httpx>=0.27->ollama)
-  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->ollama)
-  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
 Collecting annotated-types>=0.6.0 (from pydantic>=2.9->ollama)
-  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
 Collecting pydantic-core==2.50.5 (from pydantic>=2.9->ollama)
-  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
 Collecting typing-extensions>=4.16.0 (from pydantic>=2.9->ollama)
-  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
 Collecting typing-inspection>=0.4.4 (from pydantic>=2.9->ollama)
-  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
 Collecting tzdata (from python-dateutil>=2.9.0->pandas)
-  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
-Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
-Using cached ollama-0.6.5-py3-none-any.whl (16 kB)
-Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
-Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
-Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
-Using cached h11-0.16.0-py3-none-any.whl (37 kB)
-Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
-Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
-Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
-Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
-Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
-Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
-Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
-Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
-Using cached idna-3.21-py3-none-any.whl (69 kB)
-Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
-Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading ollama-0.6.5-py3-none-any.whl (16 kB)
+Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 11.4 MB/s  0:00:01
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 11.4 MB/s  0:00:01
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.4 MB/s  0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
 Installing collected packages: tzdata, typing-extensions, tqdm, numpy, idna, h11, certifi, annotated-types, typing-inspection, python-dateutil, pydantic-core, httpcore, anyio, pydantic, pandas, httpx, ollama
 
 Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 numpy-2.5.5 ollama-0.6.5 pandas-3.1.2 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6
 testing the environment
 tqdm version: 4.70.1
-FINISH: Sat Dec  5 20:11:17 UTC 2026
+FINISH: Sat Dec  5 20:17:42 UTC 2026
 DONE
