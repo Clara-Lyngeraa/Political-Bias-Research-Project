@@ -24,7 +24,7 @@ import ollama
 import pandas as pd
 from tqdm import tqdm
 
-PROMPT = "Distil the following sentence into its essence. That is, extract from it the main argument, trope, or component: {TROPE}"
+PROMPT = "Distil the following sentence into its essence. That is, extract from it the main argument, trope, or component: {TROPE}. Do not write anything other than the argument, trope or component itself."
 
 MODEL_ID = "mixtral:8x7b"
 MODEL_ID_DEBUG = "llama3.2:1b"
@@ -37,12 +37,12 @@ FEWSHOT_TROPE = (
 )
 FEWSHOT_ANSWER = "Theatres and museums provide valuable cultural, artistic, and educational experiences."
 
-# leading labels the model sometimes prepends, e.g. "Essence:" / "The main argument is:"
-LABEL_RE = re.compile(
-    r"^\s*(the\s+)?(essence|main argument|argument|trope|component|distilled( sentence)?|answer)"
-    r"(\s+(of the sentence|is))?\s*:\s*",
-    re.IGNORECASE,
-)
+# # leading labels the model sometimes prepends, e.g. "Essence:" / "The main argument is:"
+# LABEL_RE = re.compile(
+#     r"^\s*(the\s+)?(essence|main argument|argument|trope|component|distilled( sentence)?|answer)"
+#     r"(\s+(of the sentence|is))?\s*:\s*",
+#     re.IGNORECASE,
+# )
 
 logging.basicConfig(format="%(asctime)s - %(message)s", level=logging.INFO)
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -70,17 +70,17 @@ class TropeDistiller:
         except ollama.ResponseError as e:
             raise RuntimeError(f"Run `ollama pull {model_id}` first") from e
 
-    @staticmethod
-    def clean(text: str) -> str:
-        lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
-        if not lines:
-            return ""
-        out = lines[0]
-        # preamble like "The essence of the sentence is:" on its own line -> take the next line
-        if out.endswith(":") and len(lines) > 1:
-            out = lines[1]
-        out = LABEL_RE.sub("", out).strip()
-        return out.strip('"“”\'* ').strip()
+    # @staticmethod
+    # def clean(text: str) -> str:
+    #     lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+    #     if not lines:
+    #         return ""
+    #     out = lines[0]
+    #     # preamble like "The essence of the sentence is:" on its own line -> take the next line
+    #     if out.endswith(":") and len(lines) > 1:
+    #         out = lines[1]
+    #     out = LABEL_RE.sub("", out).strip()
+    #     return out.strip('"“”\'* ').strip()
 
     def distil(self, trope: str) -> str:
         response = self.client.chat(
@@ -92,7 +92,7 @@ class TropeDistiller:
             ],
             options=self.options,
         )
-        return self.clean(response.message.content)
+        return response.message.content
 
 
 def load_cache(path: str) -> Dict[str, str]:
