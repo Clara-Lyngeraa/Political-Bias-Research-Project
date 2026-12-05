@@ -50,7 +50,7 @@ mkdir -p myproject
 cd myproject
 cp -r /home/clly/Political-Bias-Research-Project/* .
 python3 src/tropes/distil_trope.py \
-        --input_file "data/output/trope_extraction/olmo-3:7b-instruct/data_with_tropes_0.15_8_filtered.csv" \
+        --input_file "data/output/trope_extraction/olmo-3:7b-instruct/data_with_tropes_0.15_8_filtered.csv" 
 cp -r ./data/output/trope_extraction/olmo-3:7b-instruct /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
 cd /scratch
 echo "FINISH: $(date)"
