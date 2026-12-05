@@ -41,7 +41,6 @@ echo "testing the environment"
 python3 - << 'EOF'
 import tqdm
 import ollama
-import spacy
 print("tqdm version:", tqdm.__version__)
 EOF
 
