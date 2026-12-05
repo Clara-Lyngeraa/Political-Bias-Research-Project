@@ -1,4 +1,4 @@
-START: Sat Dec  5 19:28:00 UTC 2026
+START: Sat Dec  5 19:41:30 UTC 2026
 accepted Terms of Service for https://repo.anaconda.com/pkgs/main
 accepted Terms of Service for https://repo.anaconda.com/pkgs/r
 2 channel Terms of Service accepted
@@ -141,7 +141,7 @@ Collecting tzdata (from python-dateutil>=2.9.0->pandas)
 Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
 Downloading ollama-0.6.5-py3-none-any.whl (16 kB)
 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 11.5 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 11.3 MB/s  0:00:01
 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
@@ -149,7 +149,7 @@ Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch6
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 11.4 MB/s  0:00:01
 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.4 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.3 MB/s  0:00:00
 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
@@ -163,5 +163,5 @@ Installing collected packages: tzdata, typing-extensions, tqdm, numpy, idna, h11
 Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 numpy-2.5.5 ollama-0.6.5 pandas-3.1.2 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6
 testing the environment
 tqdm version: 4.70.1
-FINISH: Sat Dec  5 19:30:51 UTC 2026
+FINISH: Sat Dec  5 19:45:06 UTC 2026
 DONE
