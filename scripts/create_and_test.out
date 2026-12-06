@@ -1,4 +1,4 @@
-START: Sun Dec  6 09:56:56 UTC 2026
+START: Sun Dec  6 10:30:03 UTC 2026
 accepted Terms of Service for https://repo.anaconda.com/pkgs/main
 accepted Terms of Service for https://repo.anaconda.com/pkgs/r
 2 channel Terms of Service accepted
@@ -15,44 +15,6 @@ Solving environment: ...working... done
   added / updated specs:
     - python=3.12
 
-
-The following packages will be downloaded:
-
-    package                    |            build
-    ---------------------------|-----------------
-    _libgcc_mutex-0.1          |             main           2 KB
-    _openmp_mutex-5.1          |           52_gnu           6 KB
-    bzip2-1.0.8                |       h998d150_6         210 KB
-    ca-certificates-2026.11.5  |       h59cdc77_0         113 KB
-    ld_impl_linux-aarch64-2.44 |       h97084ae_3         765 KB
-    libexpat-2.10.0            |       h5b11e9f_0         128 KB
-    libffi-3.4.8               |       ha74a3d0_3         132 KB
-    libgcc-15.2.0              |       hc18542e_8         499 KB
-    libgcc-ng-15.2.0           |       h51576c1_8          28 KB
-    libstdcxx-15.2.0           |       h9538471_8         3.7 MB
-    libuuid-1.41.5             |       h998d150_0          29 KB
-    libxcb-1.17.0              |       hf66535e_0         433 KB
-    libzlib-1.3.2              |       h27118de_0          60 KB
-    ncurses-6.6                |       h47fb78d_0         939 KB
-    openssl-3.5.9              |       h39c9139_0         5.7 MB
-    packaging-26.3             |  py312hd43f75c_0         373 KB
-    pip-26.2.2                 |     pyhc872135_0         1.1 MB
-    pthread-stubs-0.3          |       h27118de_2           7 KB
-    python-3.12.16             |       hb391712_0        13.1 MB
-    readline-8.3               |       h886d1d0_0         498 KB
-    setuptools-84.2.1          |  py312hd43f75c_0         1.3 MB
-    sqlite-3.54.1              |       h2b0225e_0         1.3 MB
-    tk-8.6.15                  |       h987d8db_0         3.5 MB
-    tzdata-2026c               |       he532380_0         117 KB
-    wheel-0.48.0               |  py312hd43f75c_0          75 KB
-    xorg-libx11-1.8.14         |       hf8334eb_0         825 KB
-    xorg-libxau-1.0.12         |       hf66535e_0          14 KB
-    xorg-libxdmcp-1.1.5        |       hf66535e_0          19 KB
-    xorg-xorgproto-2025.1      |       h27118de_0         553 KB
-    xz-5.8.4                   |       h022054e_0         660 KB
-    zlib-1.3.2                 |       h27118de_0          89 KB
-    ------------------------------------------------------------
-                                           Total:        36.2 MB
 
 The following NEW packages will be INSTALLED:
 
@@ -105,450 +67,60 @@ Executing transaction: ...working... done
 
 pip installing
 Collecting tqdm
-  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
 Collecting ollama
-  Downloading ollama-0.6.5-py3-none-any.whl.metadata (8.0 kB)
-Collecting spacy
-  Downloading spacy-3.8.18-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (28 kB)
+  Using cached ollama-0.6.5-py3-none-any.whl.metadata (8.0 kB)
 Collecting pandas
-  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (16 kB)
-Collecting numpy
-  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
-Collecting scikit-learn
-  Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.3 kB)
-Collecting torch
-  Downloading torch-2.15.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (36 kB)
-Collecting sentence-transformers
-  Downloading sentence_transformers-6.3.0-py3-none-any.whl.metadata (20 kB)
+  Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (16 kB)
 Collecting httpx>=0.27 (from ollama)
-  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+  Using cached httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
 Collecting pydantic>=2.9 (from ollama)
-  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
-Collecting spacy-legacy<3.1.0,>=3.0.11 (from spacy)
-  Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl.metadata (2.8 kB)
-Collecting spacy-loggers<2.0.0,>=1.0.0 (from spacy)
-  Downloading spacy_loggers-1.0.5-py3-none-any.whl.metadata (23 kB)
-Collecting murmurhash<1.1.0,>=0.28.0 (from spacy)
-  Downloading murmurhash-1.0.16-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.3 kB)
-Collecting cymem<2.1.0,>=2.0.2 (from spacy)
-  Downloading cymem-2.0.16-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (9.7 kB)
-Collecting preshed!=3.0.14,<3.1.0,>=3.0.2 (from spacy)
-  Downloading preshed-3.0.16-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (16 kB)
-Collecting thinc<8.4.0,>=8.3.12 (from spacy)
-  Downloading thinc-8.3.14-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (14 kB)
-Collecting wasabi<1.2.0,>=0.9.1 (from spacy)
-  Downloading wasabi-1.1.3-py3-none-any.whl.metadata (28 kB)
-Collecting srsly<3.0.0,>=2.5.3 (from spacy)
-  Downloading srsly-2.5.6-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (20 kB)
-Collecting catalogue<2.1.0,>=2.0.6 (from spacy)
-  Downloading catalogue-2.0.10-py3-none-any.whl.metadata (14 kB)
-Collecting weasel<2.0.0,>=1.0.1 (from spacy)
-  Downloading weasel-1.0.1-py3-none-any.whl.metadata (4.8 kB)
-Collecting confection<2.0.0,>=1.3.4 (from spacy)
-  Downloading confection-1.3.4-py3-none-any.whl.metadata (19 kB)
-Collecting typer<1.0.0,>=0.3.0 (from spacy)
-  Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
-Collecting click<9.0.0,>=8.2.1 (from spacy)
-  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
-Collecting requests<3.0.0,>=2.13.0 (from spacy)
-  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
-Collecting jinja2 (from spacy)
-  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
-Requirement already satisfied: setuptools in ./Miniconda3-py313_26.7.1-1-Linux-aarch64/envs/newpy_pip/lib/python3.12/site-packages (from spacy) (84.2.1)
-Requirement already satisfied: packaging>=20.0 in ./Miniconda3-py313_26.7.1-1-Linux-aarch64/envs/newpy_pip/lib/python3.12/site-packages (from spacy) (26.3)
-Collecting annotated-types>=0.6.0 (from pydantic>=2.9->ollama)
-  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
-Collecting pydantic-core==2.50.5 (from pydantic>=2.9->ollama)
-  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
-Collecting typing-extensions>=4.16.0 (from pydantic>=2.9->ollama)
-  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
-Collecting typing-inspection>=0.4.4 (from pydantic>=2.9->ollama)
-  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
-Collecting charset_normalizer<4,>=2 (from requests<3.0.0,>=2.13.0->spacy)
-  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
-Collecting idna<4,>=2.5 (from requests<3.0.0,>=2.13.0->spacy)
-  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
-Collecting urllib3<3,>=1.26 (from requests<3.0.0,>=2.13.0->spacy)
-  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
-Collecting certifi>=2023.5.7 (from requests<3.0.0,>=2.13.0->spacy)
-  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
-Collecting blis<1.4.0,>=1.3.0 (from thinc<8.4.0,>=8.3.12->spacy)
-  Downloading blis-1.3.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.4 kB)
-Collecting shellingham>=1.3.0 (from typer<1.0.0,>=0.3.0->spacy)
-  Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
-Collecting rich>=13.8.0 (from typer<1.0.0,>=0.3.0->spacy)
-  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
-Collecting annotated-doc>=0.0.2 (from typer<1.0.0,>=0.3.0->spacy)
-  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
-Collecting cloudpathlib>=0.7.0 (from weasel<2.0.0,>=1.0.1->spacy)
-  Downloading cloudpathlib-0.26.0-py3-none-any.whl.metadata (16 kB)
-Collecting smart-open>=5.2.1 (from smart-open[http]>=5.2.1->weasel<2.0.0,>=1.0.1->spacy)
-  Downloading smart_open-10.0.3-py3-none-any.whl.metadata (25 kB)
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting numpy>=2.0.2 (from pandas)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
 Collecting python-dateutil>=2.9.0 (from pandas)
-  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
-Collecting scipy>=1.10.0 (from scikit-learn)
-  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)
-Collecting joblib>=1.4.0 (from scikit-learn)
-  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
-Collecting narwhals>=2.0.1 (from scikit-learn)
-  Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
-Collecting threadpoolctl>=3.5.0 (from scikit-learn)
-  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
-Collecting filelock (from torch)
-  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
-Collecting sympy>=1.13.3 (from torch)
-  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
-Collecting networkx>=2.5.1 (from torch)
-  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
-Collecting fsspec>=0.8.5 (from torch)
-  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
-Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
-Collecting cuda-bindings<14,>=13.0.3 (from torch)
-  Downloading cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (2.5 kB)
-Collecting nvidia-cudnn-cu13==9.26.0.51 (from torch)
-  Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl.metadata (1.9 kB)
-Collecting nvidia-cusparselt-cu13==0.8.1 (from torch)
-  Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_aarch64.whl.metadata (12 kB)
-Collecting nvidia-nccl-cu13==2.30.7 (from torch)
-  Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_aarch64.whl.metadata (2.1 kB)
-Collecting nvidia-nvshmem-cu13==3.7.2 (from torch)
-  Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.2 kB)
-Collecting triton~=3.9.0 (from torch)
-  Downloading triton-3.9.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (978 bytes)
-Collecting nvidia-cublas==13.4.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-cusolver==12.2.0.11.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl.metadata (1.9 kB)
-Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.8 kB)
-Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
-  Downloading nvidia_nvtx-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.9 kB)
-Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.7.2->torch)
-  Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (1.7 kB)
-Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch)
-  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
-Collecting transformers<6.0.0,>=5.0.0 (from sentence-transformers)
-  Downloading transformers-5.26.0-py3-none-any.whl.metadata (27 kB)
-Collecting tokenizers>=0.19 (from sentence-transformers)
-  Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (9.8 kB)
-Collecting huggingface-hub<3.0.0,>=1.3.0 (from sentence-transformers)
-  Downloading huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
-Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading hf_xet-1.8.0-cp38-abi3-manylinux_2_28_aarch64.whl.metadata (4.9 kB)
-Collecting httpx2<3,>=2.0.0 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
-Collecting pyyaml>=5.1 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.3 kB)
-Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
-Collecting httpcore2==2.18.0 (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
-Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
-Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
-  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
-Collecting regex>=2025.10.22 (from transformers<6.0.0,>=5.0.0->sentence-transformers)
-  Downloading regex-2026.12.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (40 kB)
-Collecting safetensors>=0.8.0 (from transformers<6.0.0,>=5.0.0->sentence-transformers)
-  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.2 kB)
-Collecting kernels<0.20,>=0.19.1 (from transformers<6.0.0,>=5.0.0->sentence-transformers)
-  Downloading kernels-0.19.1-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (3.2 kB)
-Collecting tomlkit>=0.13.3 (from kernels<0.20,>=0.19.1->transformers<6.0.0,>=5.0.0->sentence-transformers)
-  Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting anyio (from httpx>=0.27->ollama)
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx>=0.27->ollama)
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
 Collecting httpcore==1.* (from httpx>=0.27->ollama)
-  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
-Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn)
-  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx>=0.27->ollama)
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->ollama)
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9->ollama)
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9->ollama)
+  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.16.0 (from pydantic>=2.9->ollama)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.9->ollama)
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
 Collecting tzdata (from python-dateutil>=2.9.0->pandas)
-  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
-Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy)
-  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
-Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy)
-  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
-Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy)
-  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
-Collecting wrapt (from smart-open>=5.2.1->smart-open[http]>=5.2.1->weasel<2.0.0,>=1.0.1->spacy)
-  Downloading wrapt-2.5.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (7.6 kB)
-Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
-  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
-Collecting MarkupSafe>=2.0 (from jinja2->spacy)
-  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
-Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
-Downloading ollama-0.6.5-py3-none-any.whl (16 kB)
-Downloading spacy-3.8.18-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (34.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.9/34.9 MB 11.5 MB/s  0:00:03
-Downloading catalogue-2.0.10-py3-none-any.whl (17 kB)
-Downloading click-8.5.1-py3-none-any.whl (126 kB)
-Downloading confection-1.3.4-py3-none-any.whl (35 kB)
-Downloading cymem-2.0.16-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (275 kB)
-Downloading murmurhash-1.0.16-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (132 kB)
-Downloading preshed-3.0.16-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (977 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 977.4/977.4 kB 10.3 MB/s  0:00:00
-Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
-Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.5 MB/s  0:00:00
-Downloading requests-2.34.2-py3-none-any.whl (73 kB)
-Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (239 kB)
-Downloading idna-3.21-py3-none-any.whl (69 kB)
-Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl (29 kB)
-Downloading spacy_loggers-1.0.5-py3-none-any.whl (22 kB)
-Downloading srsly-2.5.6-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (1.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 9.5 MB/s  0:00:00
-Downloading thinc-8.3.14-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (4.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 11.0 MB/s  0:00:00
-Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 11.4 MB/s  0:00:01
-Downloading blis-1.3.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (3.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 10.8 MB/s  0:00:00
-Downloading typer-0.29.3-py3-none-any.whl (121 kB)
-Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
-Downloading wasabi-1.1.3-py3-none-any.whl (27 kB)
-Downloading weasel-1.0.1-py3-none-any.whl (51 kB)
-Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 11.4 MB/s  0:00:01
-Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (8.9 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 11.3 MB/s  0:00:00
-Downloading torch-2.15.0-cp312-cp312-manylinux_2_28_aarch64.whl (483.7 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 483.7/483.7 MB 11.4 MB/s  0:00:41
-Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
-Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_aarch64.whl (595.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 595.3/595.3 MB 11.4 MB/s  0:00:51
-Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_aarch64.whl (221.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.1/221.1 MB 11.6 MB/s  0:00:19
-Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_aarch64.whl (216.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 11.6 MB/s  0:00:18
-Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (135.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.2/135.2 MB 11.6 MB/s  0:00:11
-Downloading cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (7.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 11.2 MB/s  0:00:00
-Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_aarch64.whl (513.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 513.0/513.0 MB 11.5 MB/s  0:00:44
-Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_aarch64.whl (11.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.8/11.8 MB 10.5 MB/s  0:00:01
-Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (44.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 MB 11.5 MB/s  0:00:03
-Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 10.5 MB/s  0:00:00
-Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (218.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.2/218.2 MB 11.6 MB/s  0:00:18
-Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_aarch64.whl (1.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 9.5 MB/s  0:00:00
-Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl (250.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.4/250.4 MB 11.6 MB/s  0:00:21
-Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (169.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 169.0/169.0 MB 11.6 MB/s  0:00:14
-Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (45.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.3/45.3 MB 11.5 MB/s  0:00:03
-Downloading nvidia_nvtx-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (154 kB)
-Downloading triton-3.9.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (263.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.3/263.3 MB 11.6 MB/s  0:00:22
-Downloading sentence_transformers-6.3.0-py3-none-any.whl (780 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 780.3/780.3 kB 9.4 MB/s  0:00:00
-Downloading huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 9.8 MB/s  0:00:00
-Downloading hf_xet-1.8.0-cp38-abi3-manylinux_2_28_aarch64.whl (4.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 11.0 MB/s  0:00:00
-Downloading httpx2-2.18.0-py3-none-any.whl (99 kB)
-Downloading httpcore2-2.18.0-py3-none-any.whl (87 kB)
-Downloading transformers-5.26.0-py3-none-any.whl (14.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 11.4 MB/s  0:00:01
-Downloading kernels-0.19.1-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.2 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 10.4 MB/s  0:00:00
-Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (3.5 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 10.9 MB/s  0:00:00
-Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
-Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
-Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
-Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
-Downloading cloudpathlib-0.26.0-py3-none-any.whl (66 kB)
-Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
-Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
-Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
-Downloading h11-0.16.0-py3-none-any.whl (37 kB)
-Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
-Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
-Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
-Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
-Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
-Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 10.4 MB/s  0:00:00
-Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
-Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (814 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 814.7/814.7 kB 9.8 MB/s  0:00:00
-Downloading regex-2026.12.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (816 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 816.8/816.8 kB 9.9 MB/s  0:00:00
-Downloading rich-15.0.0-py3-none-any.whl (310 kB)
-Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 9.8 MB/s  0:00:00
-Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
-Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
-Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (502 kB)
-Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (34.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.0/34.0 MB 11.5 MB/s  0:00:02
-Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
-Downloading smart_open-10.0.3-py3-none-any.whl (77 kB)
-Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 11.2 MB/s  0:00:00
-Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 8.6 MB/s  0:00:00
-Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
-Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
-Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
-Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
-Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
-Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
-Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
-Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (4.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 11.0 MB/s  0:00:00
-Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
-Downloading wrapt-2.5.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (250 kB)
-Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, wrapt, wasabi, urllib3, tzdata, typing-extensions, truststore, triton, tqdm, tomlkit, threadpoolctl, sympy, spacy-loggers, spacy-legacy, shellingham, safetensors, regex, pyyaml, pygments, nvidia-nvtx, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, murmurhash, mdurl, MarkupSafe, idna, hf-xet, h11, fsspec, filelock, cymem, cuda-pathfinder, confection, cloudpickle, cloudpathlib, click, charset_normalizer, certifi, catalogue, annotated-types, annotated-doc, typing-inspection, srsly, smart-open, scipy, requests, python-dateutil, pydantic-core, preshed, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cufft, nvidia-cublas, markdown-it-py, joblib, jinja2, httpcore2, httpcore, cuda-bindings, blis, anyio, scikit-learn, rich, pydantic, pandas, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, httpx, typer, thinc, ollama, huggingface-hub, weasel, torch, tokenizers, kernels, transformers, spacy, sentence-transformers
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Using cached ollama-0.6.5-py3-none-any.whl (16 kB)
+Using cached pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
+Using cached httpx-0.29.0-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, tqdm, numpy, idna, h11, certifi, annotated-types, typing-inspection, python-dateutil, pydantic-core, httpcore, anyio, pydantic, pandas, httpx, ollama
 
-Successfully installed MarkupSafe-3.0.4 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 blis-1.3.4 catalogue-2.0.10 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpathlib-0.26.0 cloudpickle-3.1.3 confection-1.3.4 cuda-bindings-13.5.0 cuda-pathfinder-1.9.1 cuda-toolkit-13.2.2 cymem-2.0.16 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpcore2-2.18.0 httpx-0.29.0 httpx2-2.18.0 huggingface-hub-2.6.0 idna-3.21 jinja2-3.1.6 joblib-1.6.0 kernels-0.19.1 markdown-it-py-4.3.0 mdurl-0.1.2 mpmath-1.3.0 murmurhash-1.0.16 narwhals-2.30.0 networkx-3.7 numpy-2.5.5 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.37 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 ollama-0.6.5 pandas-3.1.2 preshed-3.0.16 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 python-dateutil-4.0.0 pyyaml-6.0.4 regex-2026.12.2 requests-2.34.2 rich-15.0.0 safetensors-0.8.0 scikit-learn-1.9.1 scipy-1.18.1 sentence-transformers-6.3.0 shellingham-1.5.4 smart-open-10.0.3 spacy-3.8.18 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 sympy-1.14.0 thinc-8.3.14 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.15.0 tqdm-4.70.1 transformers-5.26.0 triton-3.9.0 truststore-0.10.5 typer-0.29.3 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 wasabi-1.1.3 weasel-1.0.1 wrapt-2.5.2
-Collecting en-core-web-sm==3.8.0
-  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 11.4 MB/s  0:00:01
-Installing collected packages: en-core-web-sm
-Successfully installed en-core-web-sm-3.8.0
-[38;5;2m✔ Download and installation successful[0m
-You can now load the package via spacy.load('en_core_web_sm')
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 numpy-2.5.5 ollama-0.6.5 pandas-3.1.2 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6
 testing the environment
 tqdm version: 4.70.1
-Number of clusters: 15
-Number of clusters: 1
-Number of clusters: 12
-Number of clusters: 1
-Number of clusters: 1
-Number of clusters: 10
-Number of clusters: 2
-Number of clusters: 7
-Number of clusters: 2
-Number of clusters: 6
-Number of clusters: 9
-Number of clusters: 2
-Number of clusters: 1
-Number of clusters: 17
-Number of clusters: 6
-Number of clusters: 5
-Number of clusters: 2
-Number of clusters: 11
-Number of clusters: 3
-Number of clusters: 5
-Number of clusters: 12
-Number of clusters: 1
-Number of clusters: 5
-Number of clusters: 5
-Number of clusters: 6
-Number of clusters: 4
-Number of clusters: 1
-Number of clusters: 9
-Number of clusters: 3
-Number of clusters: 5
-Number of clusters: 8
-Number of clusters: 1
-Number of clusters: 13
-Number of clusters: 1
-Number of clusters: 1
-Number of clusters: 9
-Number of clusters: 2
-Number of clusters: 8
-Number of clusters: 1
-Number of clusters: 5
-Number of clusters: 2
-Number of clusters: 4
-Number of clusters: 6
-Number of clusters: 1
-Number of clusters: 8
-Number of clusters: 2
-Number of clusters: 7
-Number of clusters: 1
-Number of clusters: 1
-Number of clusters: 9
-Number of clusters: 8
-Number of clusters: 2
-Number of clusters: 5
-Number of clusters: 3
-Number of clusters: 2
-Number of clusters: 8
-Number of clusters: 2
-Number of clusters: 9
-Number of clusters: 3
-Number of clusters: 3
-Number of clusters: 2
-Number of clusters: 2
-Number of clusters: 1
-Number of clusters: 12
-Number of clusters: 1
-Number of clusters: 8
-Number of clusters: 4
-Number of clusters: 2
-Number of clusters: 1
-Number of clusters: 10
-Number of clusters: 2
-Number of clusters: 4
-Number of clusters: 1
-Number of clusters: 13
-Number of clusters: 10
-Number of clusters: 2
-Number of clusters: 15
-Number of clusters: 2
-Number of clusters: 12
-Number of clusters: 1
-Number of clusters: 5
-Number of clusters: 5
-Number of clusters: 3
-Number of clusters: 6
-Number of clusters: 2
-Number of clusters: 4
-Number of clusters: 5
-Number of clusters: 3
-Number of clusters: 2
-Number of clusters: 11
-Number of clusters: 5
-Number of clusters: 9
-Number of clusters: 2
-Number of clusters: 3
-Number of clusters: 4
-Number of clusters: 6
-Number of clusters: 3
-Number of clusters: 2
-Number of clusters: 2
-Number of clusters: 12
-Number of clusters: 3
-Number of clusters: 10
-Number of clusters: 2
-Number of clusters: 5
-Number of clusters: 9
-Number of clusters: 1
-Number of clusters: 5
-Number of clusters: 1
-Number of clusters: 2
-Number of clusters: 6
-Number of clusters: 8
-Number of clusters: 4
-Number of clusters: 4
-Number of clusters: 5
-Number of clusters: 10
-Number of clusters: 3
-Number of clusters: 13
-Number of clusters: 6
-Number of clusters: 1
-Number of clusters: 2
-Number of clusters: 11
-Number of clusters: 5
-Number of clusters: 2
-FINISH: Sun Dec  6 10:15:50 UTC 2026
+FINISH: Sun Dec  6 10:34:09 UTC 2026
 DONE
