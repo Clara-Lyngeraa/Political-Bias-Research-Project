@@ -53,7 +53,8 @@ cd myproject
 cp -r /home/clly/Political-Bias-Research-Project/* .
 python3 src/tropes/trope_extraction.py \
   --filtration_model_id mixtral:8x7b
-cp -r ./data/output/trope_extraction/ /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
+cp -r ./data/output/trope_extraction/data_with_tropes_0.15_8_filtered.csv /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
+cp -r ./data/output/trope_extraction/data_with_tropes_0.15_8_metrics.csv /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
 cd /scratch
 echo "FINISH: $(date)"
 echo "DONE"
