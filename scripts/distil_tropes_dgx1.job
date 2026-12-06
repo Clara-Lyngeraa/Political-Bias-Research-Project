@@ -49,7 +49,7 @@ cd /scratch
 mkdir -p myproject
 cd myproject
 cp -r /home/clly/Political-Bias-Research-Project/* .
-python3 uv run python src/tropes/distil_trope.py \
+python3 src/tropes/distil_trope.py \
         --input_file data/output/trope_extraction/data_with_tropes_0.15_8_filtered.csv
 cp -r ./data/output/trope_extraction/data_with_tropes_0.15_8_filtered_distilled.csv /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
 cp -r ./data/output/trope_extraction/data_with_tropes_0.15_8_filtered_distilled_map.csv /home/clly/Political-Bias-Research-Project/data/output/trope_extraction
