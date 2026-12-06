@@ -5,6 +5,7 @@ requires-python = ">=3.12"
 dependencies = [
     "ipdb>=0.13.13",
     "matplotlib>=3.11.2",
+    "matplotlib-venn>=1.1.2",
     "ollama>=0.6.3",
     "pandas>=3.1.1",
     "reportlab>=5.1.0",

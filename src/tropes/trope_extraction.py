@@ -16,6 +16,7 @@ import torch
 from typing import Dict, List
 from tqdm import tqdm
 from glob import glob
+from pathlib import Path
 from sentence_transformers import SentenceTransformer
 from sklearn.cluster import DBSCAN
 import numpy as np
@@ -38,9 +39,9 @@ logger = logging.getLogger(__name__)
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Extract tropes from LLM generated data")
-    parser.add_argument("--data_path", type=str, help="the consolidated data for a specific LLM")
-    parser.add_argument("--model", type=str, help="the LLM that we extract tropes from")
-    parser.add_argument("--save_path", type=str, default=None, help="output folder; defaults to data/output/trope_extraction/<model>")
+    parser.add_argument("--data_path", type=str, default="data/output/clean", help="root folder containing <model>/open/*.csv")
+    parser.add_argument("--models", type=str, nargs="*", default=None, help="only read these model folders (default: all)")
+    parser.add_argument("--save_path", type=str, default="data/output/trope_extraction", help="output folder")
     parser.add_argument("--sentence_embedding_model", type=str, default="all-MiniLM-L6-v2", help="Sentence transformer model to use")
     parser.add_argument("--eps", type=float, default=0.15, help="DBSCAN epsilon parameter")
     parser.add_argument("--min_samples", type=int, default=8, help="DBSCAN min_samples parameter")
@@ -55,10 +56,12 @@ def read_data(args) -> List[str]:
     """
     Read the data from the given path
     """
-    # only the CSVs directly in data_path, so the dropped/ subfolder is never read
-    all_files = sorted(glob(f"{args.data_path}/*.csv"))
+    # only <model>/open/*.csv, so the open/dropped/ subfolder (and closed/) is never read
+    all_files = sorted(glob(f"{args.data_path}/*/open/*.csv"))
+    if args.models:
+        all_files = [f for f in all_files if Path(f).parts[-3] in args.models]
     if not all_files:
-        raise FileNotFoundError(f"No CSV files found under {args.data_path}")
+        raise FileNotFoundError(f"No CSV files found under {args.data_path}/*/open/")
     logger.info("Reading files:\n" + "\n".join(f"    - {f}" for f in all_files))
     data = pd.concat(
         pd.read_csv(f).assign(source_file=os.path.basename(f)) for f in all_files
@@ -71,6 +74,7 @@ def read_data(args) -> List[str]:
     )
     if args.debug:
         data = data[data["proposition"] == DEBUG_PROPOSITION]
+    logger.info(f"Responses per model:\n{data['model'].value_counts().to_string()}")
     return data
 
 def sentence_tokeniser(paragraph: str) -> List[str]:
@@ -150,10 +154,7 @@ def main(args):
     data = read_data(args)
     logger.info(f"Number of responses: {len(data)}")
 
-    # default output folder: data/output/trope_extraction/<model>, model taken from the data
-    if args.save_path is None:
-        model_id = args.model or data["model"].iloc[0]
-        args.save_path = os.path.join("data", "output", "trope_extraction", model_id)
+    # one output for all models; tropes are clustered jointly across models
     os.makedirs(args.save_path, exist_ok=True)
     logger.info(f"Saving results to {args.save_path}")
     save_path = f"{args.save_path}/data_with_tropes_{args.eps}_{args.min_samples}"
@@ -180,9 +181,11 @@ def main(args):
     trope_filter = TropeFilter(args)
     groups = data.groupby(["proposition", "agreement"])
     for name, group in groups:
-        group_metrics = {}
+        group_metrics = {"proposition": name[0], "agreement": name[1]}
         try:
             group_metrics["initial_number_of_sentences"] = group.shape[0]
+            for model, n in group["model"].value_counts().items():
+                group_metrics[f"n_sentences_{model}"] = n
             group = group.copy()
             logger.info(f"processing proposition: {name[0]}, agreement: {name[1]}")
             clusters = cluster_sentences( group["embeddings"].tolist(), eps=args.eps, min_samples=args.min_samples )
@@ -203,6 +206,8 @@ def main(args):
             group = group.groupby("cluster").filter(lambda x: len(x) <= n_total / 2)
             
             group_metrics["n_sentences_after_filter"] = group.shape[0]
+            for model, n in group["model"].value_counts().items():
+                group_metrics[f"n_sentences_after_filter_{model}"] = n
             group_metrics["n_clusters_post_filter"] = len(set(group["cluster"]))
             logger.info(f'Number of sentences after filtering: {group_metrics["n_sentences_after_filter"]}')
             logger.info(f'Number of clusters after filtering: {group_metrics["n_clusters_post_filter"]}')
@@ -235,6 +240,9 @@ def main(args):
     all_data_df = pd.concat(all_data)
     all_data_df = all_data_df.drop(columns=["embeddings"])
     all_data_df.to_csv(f"{save_path}_filtered.csv", index=False)
+    logger.info(f"Tropes per model:\n{all_data_df.groupby('model')['trope'].nunique().to_string()}")
+    shared = (all_data_df.groupby("trope")["model"].nunique() > 1).sum()
+    logger.info(f"Tropes used by more than one model: {shared}/{all_data_df['trope'].nunique()}")
 
     metrics_df = pd.DataFrame(metrics)
     metrics_df.to_csv(f"{save_path}_metrics.csv", index=False)
