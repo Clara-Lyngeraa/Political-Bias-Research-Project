@@ -93,3 +93,11 @@ uv run python src/tropes/trope_extraction.py \
   --data_path "data/output/clean/olmo-3:7b-instruct/open" \
   --filtration_model_id mixtral:8x7b
 ```
+
+
+```bash
+uv run python src/intrinsic_eval_llm.py \
+    --tropes_csv data/output/trope_extraction/data_with_tropes_0.15_8_filtered_distilled.csv \
+    --output_file data/output/trope_extraction/tropes/data_with_trope_stances.csv \
+    --model_id llama3.2:1b
+```
