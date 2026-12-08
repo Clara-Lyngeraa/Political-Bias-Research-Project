@@ -3,17 +3,30 @@ name = "political-bias-research-project"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "ipdb>=0.13.13",
+    "en-core-web-sm",
     "matplotlib>=3.11.2",
     "matplotlib-venn>=1.1.2",
+    "numpy>=2.5.4",
     "ollama>=0.6.3",
     "pandas>=3.1.1",
     "reportlab>=5.1.0",
     "rouge-score>=0.1.2",
+    "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
     "sentence-transformers>=6.3.0",
     "spacy>=3.8.18",
     "statsmodels>=0.15.0",
+    "torch>=2.15.0",
     "tqdm>=4.70.1",
-    "util>=0.0.1",
+    "transformers>=5.26.0",
+]
+
+[tool.uv.sources]
+# spaCy sentence splitter used by src/tropes/trope_extraction.py
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest",
 ]

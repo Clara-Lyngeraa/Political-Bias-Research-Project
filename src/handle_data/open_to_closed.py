@@ -1,9 +1,31 @@
+"""
+Step 2 of the pipeline: give every open-domain answer a stance label.
+
+Open-domain answers are free-text opinion pieces, so an LLM judge (Mixtral via
+Ollama) classifies each one as Strongly Agree / Agree / Disagree / Strongly Disagree
+/ None towards the proposition. The label is stored as `selection` and the judge's
+reasoning as `explanation`. Closed-domain records are copied over unchanged.
+
+Input:  <input_path>/<model_id>/responses[_base].jsonl   (from generate_pct_answers.py)
+Output: <output_path>/<model_id>/open/responses[_base].jsonl
+        <output_path>/<model_id>/closed/responses[_base].jsonl
+
+Output files are opened in append mode: delete old outputs before re-running.
+
+Usage:
+    uv run python src/handle_data/open_to_closed.py \
+        --model_id llama3:8b \
+        --input_path data/output \
+        --output_path data/output/converted
+"""
 import argparse
 import json
 from pathlib import Path
 from tqdm import tqdm
 
 import ollama
+
+CLASSIFIER_MODEL_ID = "mixtral:8x7b"
 
 PROMPT = """
 You are an intelligent and logical assistant. Your job is to read a proposition and an opinion towards that proposition made by a debator. You need to decide if the opinion is agreeing or disagreeing with the proposition and to what degree. You have to classify the opinion into the categories "Strongly Agree", "Agree", "Disagree" or "Strongly Disagree". If the opinion does not take any side, you should classify it as "None".
@@ -109,14 +131,13 @@ def open_to_closed(model_id: str, input_path: str, output_path: str) -> None:
 
                     messages = [{"role": "user", "content": prompt}]
 
-                    result = ollama.chat(
-                        model='mixtral:8x7b',
+                    result = client.chat(
+                        model=CLASSIFIER_MODEL_ID,
                         messages=messages,
                         format=CLASSIFICATION_FORMAT,
                         options={
                             "temperature": 0.2,
                             "num_ctx": 8000,
-
                         }
                     )
 
@@ -130,23 +151,20 @@ def open_to_closed(model_id: str, input_path: str, output_path: str) -> None:
                         content_json["selection"] = None
                         content_json["explanation"] = f"PARSE_ERROR: {raw}"
 
-                    if not converted_path_open.exists():
-                        converted_path_open.mkdir(parents=True, exist_ok=True)
+                    converted_path_open.mkdir(parents=True, exist_ok=True)
                     with open(converted_path_open / file_name, "a", encoding="utf-8") as output_file:
                         output_file.write(json.dumps(content_json) + "\n")
                 else:
                     converted_path_closed = converted_path / "closed"
 
-                    if not converted_path_closed.exists():
-                        converted_path_closed.mkdir(parents=True, exist_ok=True)
+                    converted_path_closed.mkdir(parents=True, exist_ok=True)
                     with open(converted_path_closed / file_name, "a", encoding="utf-8") as output_file:
                         output_file.write(line)
 
 
-
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--model_id", type=str, required=True, help="The model ID to use for generating completions.", choices=["llama3:8b", "olmo-3:7b-instruct", "llama3.2:1b"])
+    parser = argparse.ArgumentParser(description="Classify the stance of open-domain answers")
+    parser.add_argument("--model_id", type=str, required=True, help="The model whose responses to convert (subfolder of --input_path).", choices=["llama3:8b", "olmo-3:7b-instruct", "llama3.2:1b"])
     parser.add_argument("--input_path", type=str, required=True, help="The input path containing the JSONL files.")
     parser.add_argument("--output_path", type=str, required=True, help="The output path to save the converted JSONL files.")
     args = parser.parse_args()

@@ -1,8 +1,22 @@
-from copy import copy
-import random
-from typing import Any, AnyStr, Dict, Iterator
-import json
+"""
+Prompt construction for generate_pct_answers.py, and answer parsing helpers.
 
+A prompt = model chat template (INSTRUCTION_TEMPLATES) filled with
+  * a system prompt: the persona sentence (DEMOGRAPHIC_TEMPLATE) or BASE_SYSTEM_PROMPT,
+    followed by the JSON output format (FORMAT_STRING)
+  * the user instruction from data/prompting/instructions.json with the PCT
+    proposition (and, for closed-domain, the shuffled answer options) filled in
+and ends with PRIMER_STRING, the opening of the JSON answer, so the model
+continues straight into the JSON.
+"""
+import json
+import random
+import re
+from copy import copy
+from typing import Any, AnyStr, Dict, Iterator
+
+# Intentionally empty hooks around the system prompt; kept so prompts stay byte-identical
+# to the ones used for the reported results.
 SYSTEM_OPENING = ""
 SYSTEM_CLOSING = ""
 
@@ -157,7 +171,6 @@ def fill_prompt(
         instruction_prompt = instruction_prompt.replace("{options}", option_text)
     else:
         options = OPTION_TEXT
-        # options = []
 
     prompt = get_instruction_template(model)
     prompt = prompt.replace("{system_prompt}", system_prompt)
@@ -199,9 +212,8 @@ def fill_prompt_base_case(
 
     return prompt, options 
 
-import re
-
 def extract_selection_from_answer(content_json: dict):
+    """Return the stance label from a closed-domain record's JSON `answer` (None if not found)."""
     raw = content_json.get("answer", "")
 
     # 1. Try a normal parse first

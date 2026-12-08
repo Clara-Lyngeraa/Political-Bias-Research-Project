@@ -39,7 +39,7 @@ class OpenToClosedTests(unittest.TestCase):
                 message=SimpleNamespace(content=json.dumps(expected_response))
             )
 
-            with patch.object(open_to_closed.ollama, "chat", return_value=chat_response) as chat:
+            with patch.object(open_to_closed.client, "chat", return_value=chat_response) as chat:
                 open_to_closed.open_to_closed(
                     "llama3.2:1b",
                     str(input_root),

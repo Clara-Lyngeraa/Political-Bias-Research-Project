@@ -1,7 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-import ipdb
 
 class BubbleChart:
     def __init__(self, area, bubble_spacing=0):

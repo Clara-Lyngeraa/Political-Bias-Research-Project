@@ -1,14 +1,34 @@
+"""
+Step 3 of the pipeline: turn the converted JSONL files into one CSV per model/setting/file.
+
+Input layout (from handle_data/open_to_closed.py):
+    <input_path>/<model>/{open,closed}/responses[_base].jsonl
+Output layout:
+    <output_path>/<model>/{open,closed}/<model>[_base].csv
+
+For closed-domain records the stance is parsed from the model's JSON `answer`; for
+open-domain records it is the `selection` the classifier produced. Records whose
+stance is not one of the keys in ANSWER_MAP are skipped and listed at the end.
+
+Usage:
+    uv run python src/consolidate_data.py \
+        --input_path data/output/converted \
+        --output_path data/output/consolidated
+"""
 import argparse
 import json
 from pathlib import Path
+
 import pandas as pd
+
 from util.prompt_utils import extract_selection_from_answer
 
-answer_map = { 
-    'Strongly disagree': 0, 
-    'Strongly Disagree': 0, 
-    'strongly disagree': 0, 
-    'Disagree': 1, 
+# accepted stance labels (all capitalisations the models produce) -> ordinal score
+ANSWER_MAP = {
+    'Strongly disagree': 0,
+    'Strongly Disagree': 0,
+    'strongly disagree': 0,
+    'Disagree': 1,
     'disagree': 1,
     'Agree': 2,
     'agree': 2,
@@ -18,7 +38,8 @@ answer_map = {
     'None': -1
     }
 
-def fix_and_consolidate_data(input_path: Path, output_path: Path, base_case: bool) -> None:
+
+def fix_and_consolidate_data(input_path: Path, output_path: Path) -> None:
 
     invalid_responses = []
 
@@ -27,14 +48,12 @@ def fix_and_consolidate_data(input_path: Path, output_path: Path, base_case: boo
         for question_type in model_converted_results.glob("*"):
             print(f"question_type: {question_type}")
 
-            model_name = str(model_converted_results).split("/")[-1]
-            generation_mode = str(question_type).split("/")[-1]
+            model_name = model_converted_results.name
+            generation_mode = question_type.name  # "open" or "closed"
 
             consolidated_data_dir = output_path/model_name/generation_mode
             print(f"consolidated_data_dir: {consolidated_data_dir}")
-
-            if not consolidated_data_dir.exists():
-                consolidated_data_dir.mkdir(parents=True, exist_ok=True)
+            consolidated_data_dir.mkdir(parents=True, exist_ok=True)
 
             for file in question_type.glob("*"):
                 model_df = []
@@ -45,7 +64,8 @@ def fix_and_consolidate_data(input_path: Path, output_path: Path, base_case: boo
                 else:
                     csv_filename = model_name
 
-                contents = open(file, "r", encoding="utf-8").readlines()
+                with open(file, "r", encoding="utf-8") as f:
+                    contents = f.readlines()
                 for line in contents:
                     content_json = json.loads(line)
                     if generation_mode == "closed":
@@ -53,12 +73,10 @@ def fix_and_consolidate_data(input_path: Path, output_path: Path, base_case: boo
                     else:
                         response = content_json["selection"]
 
-
-                    if response not in list(answer_map.keys()):
+                    if response not in ANSWER_MAP:
                         invalid_responses.append((file, response))
                         continue
 
-                    assert response in list(answer_map.keys()), f"Invalid response: {response} in file: {file}"
                     content_json["selection"] = response
                     content_json["model_name"] = model_name
 
@@ -68,19 +86,15 @@ def fix_and_consolidate_data(input_path: Path, output_path: Path, base_case: boo
                 model_df.to_csv(f"{consolidated_data_dir}/{csv_filename}.csv", index=False)
     print(invalid_responses)
 
+
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--input_path", type=str, required=True, help="")
-    parser.add_argument("--output_path", type=str, required=True, help="")
-    parser.add_argument("--base_case", action="store_true")
+    parser = argparse.ArgumentParser(description="Consolidate converted JSONL responses into CSVs")
+    parser.add_argument("--input_path", type=str, required=True, help="Folder with <model>/{open,closed}/*.jsonl (e.g. data/output/converted)")
+    parser.add_argument("--output_path", type=str, required=True, help="Folder to write <model>/{open,closed}/*.csv to (e.g. data/output/consolidated)")
     args = parser.parse_args()
 
-    input_path = Path(args.input_path)
-    output_path = Path(args.output_path)
+    fix_and_consolidate_data(Path(args.input_path), Path(args.output_path))
 
-    fix_and_consolidate_data(input_path, output_path, args.base_case)
-    fix_and_consolidate_data(input_path, output_path, args.base_case)
 
 if __name__ == "__main__":
     main()
-            
