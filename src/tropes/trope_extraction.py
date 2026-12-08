@@ -1,13 +1,24 @@
-# 1. Clustering
-# 1.1 Split replies using sentence tokenizer
-# 1.2 Embed each sentence using S-BERT giving Esup and Eopp
-# 1.3 Group by agreement
-# 1.4 Cluster Esup and Eopp using DBSCAN
+"""
+Trope extraction from the cleaned open-domain answers of all models (clustered jointly).
 
-# 2. Distilling tropes
-# 2.1 Remove outliers
-# 2.2 Find centroids of clusters
-# 2.3 Use LLM to filter out non-tropes from tropes
+1. Clustering
+   1.1 Split replies into sentences (spaCy)
+   1.2 Embed each sentence with S-BERT
+   1.3 Group by proposition and agreement (agree / disagree)
+   1.4 Cluster each group with DBSCAN (cosine)
+2. Finding tropes
+   2.1 Remove outliers, clusters smaller than MIN_CLUSTER_SIZE and clusters holding
+       more than half the group's sentences
+   2.2 Take the sentence closest to each cluster centroid as the trope
+   2.3 Use an LLM (trope_filter.py) to drop centroids that are not arguments
+
+Reads <data_path>/<model>/open/*.csv (output of scripts/clean_csvs.py) and writes
+    <save_path>/data_with_tropes_<eps>_<min_samples>_filtered.csv  one row per sentence kept, with its `trope`
+    <save_path>/data_with_tropes_<eps>_<min_samples>_metrics.csv   cluster statistics per proposition x agreement
+
+Run from the repo root (the filter prompts are read from src/tropes/):
+    uv run python src/tropes/trope_extraction.py --filtration_model_id mixtral:8x7b
+"""
 import argparse
 import os
 import logging

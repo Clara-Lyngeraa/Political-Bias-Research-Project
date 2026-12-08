@@ -11,13 +11,17 @@ original `trope` sentences.
 
 Usage:
     uv run python src/tropes/distil_trope.py \
-        --input_file "data/output/trope_extraction/llama3:8b/data_with_tropes_0.15_8_filtered.csv" \
-        --debug
+        --input_file data/output/trope_extraction/data_with_tropes_0.15_8_filtered.csv
+
+Outputs (next to the input file):
+    <input stem>_distilled.csv       input rows + `distilled_trope` column
+    <input stem>_distilled_map.csv   trope -> distilled_trope cache; re-runs skip cached tropes
+
+Add --debug to try it on 5 tropes with a small model.
 """
 import argparse
 import logging
 import os
-import re
 from typing import Dict
 
 import ollama
@@ -49,13 +53,6 @@ def mixtral_prompt(trope: str) -> str:
         f"[INST] {PROMPT.format(TROPE=trope)} [/INST]"
     )
 
-# # leading labels the model sometimes prepends, e.g. "Essence:" / "The main argument is:"
-# LABEL_RE = re.compile(
-#     r"^\s*(the\s+)?(essence|main argument|argument|trope|component|distilled( sentence)?|answer)"
-#     r"(\s+(of the sentence|is))?\s*:\s*",
-#     re.IGNORECASE,
-# )
-
 logging.basicConfig(format="%(asctime)s - %(message)s", level=logging.INFO)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
@@ -83,18 +80,6 @@ class TropeDistiller:
             self.client.show(model_id)
         except ollama.ResponseError as e:
             raise RuntimeError(f"Run `ollama pull {model_id}` first") from e
-
-    # @staticmethod
-    # def clean(text: str) -> str:
-    #     lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
-    #     if not lines:
-    #         return ""
-    #     out = lines[0]
-    #     # preamble like "The essence of the sentence is:" on its own line -> take the next line
-    #     if out.endswith(":") and len(lines) > 1:
-    #         out = lines[1]
-    #     out = LABEL_RE.sub("", out).strip()
-    #     return out.strip('"“”\'* ').strip()
 
     def distil(self, trope: str) -> str:
         if "mixtral" in self.model_id:
