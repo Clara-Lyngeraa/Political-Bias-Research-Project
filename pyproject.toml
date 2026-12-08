@@ -9,6 +9,7 @@ dependencies = [
     "ollama>=0.6.3",
     "pandas>=3.1.1",
     "reportlab>=5.1.0",
+    "rouge-score>=0.1.2",
     "seaborn>=0.13.2",
     "sentence-transformers>=6.3.0",
     "spacy>=3.8.18",
