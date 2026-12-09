@@ -17,8 +17,12 @@ For every CSV in --in-dir it writes a cleaned CSV with the same name to --out-di
     cleaned file and saved in <out-dir>/dropped/ so you can report refusal/neutral rates.
 The original files are never modified.
 
-    python clean_csvs.py --in-dir raw/closed --out-dir clean/closed --instructions instructions.json
-    python clean_csvs.py --in-dir raw/open   --out-dir clean/open   --instructions instructions.json
+Run from the repo root, once per model and setting (open / closed), e.g.:
+
+    uv run python scripts/clean_csvs.py \
+        --in-dir  "data/output/consolidated/llama3:8b/open" \
+        --out-dir "data/output/clean/llama3:8b/open" \
+        --instructions data/prompting/instructions.json
 """
 import argparse
 import ast

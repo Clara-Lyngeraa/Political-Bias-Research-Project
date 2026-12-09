@@ -1,8 +1,14 @@
+"""
+LLM filter used by trope_extraction.py: keeps only cluster centroids that make an
+argument about the proposition (Decision "Argument") and drops the rest ("No argument").
+The model is set with trope_extraction.py --filtration_model_id.
+
+The prompt files are read relative to the repo root, so run the pipeline from there.
+"""
 from typing import Dict, List
 import ollama
 import json
 
-MODEL_ID = "llama3.2:1b"
 SYSTEM_PROMPT_PATH = "src/tropes/system_prompt.txt"
 USER_PROMPT_PATH = "src/tropes/user_prompt.txt"
 
@@ -83,8 +89,7 @@ class TropeFilter(object):
 
             messages = self._construct_messages(proposition, sentence)
             result = self.query_model.query(messages)
-            # result = result[: result.find("}") + 1]
-                
+
             # decoding the result
             try:
                 as_dict = json.loads(result)
