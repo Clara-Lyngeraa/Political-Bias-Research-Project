@@ -12,6 +12,10 @@ Each proposition is asked in two settings:
 We then compare the two settings (robustness), place the models on the political compass, and
 extract the recurring arguments ("tropes") the models use in their open-domain answers.
 
+This is a smaller-scale replication of Wright et al. (2024),
+[LLM Tropes: Revealing Fine-Grained Values and Opinions in Large Language Models](https://aclanthology.org/2024.findings-emnlp.995)
+(Findings of EMNLP 2024), called "the paper" throughout the code. See [Credits](#credits) for the code we reused.
+
 ## Repo layout
 
 ```
@@ -36,6 +40,9 @@ tests/                    unit tests
 ```
 
 ## Setup
+
+> **Windows:** many file and folder names contain `:` (e.g. `llama3:8b`), which Windows does not allow.
+> Clone and run the repo on macOS, Linux or WSL.
 
 ```bash
 uv sync                                    # Python deps (incl. the spaCy en_core_web_sm model)
@@ -117,6 +124,7 @@ uv run python src/tropes/intrinsic_eval.py \
 |---|---|
 | `01_closed_pct.ipynb` | political compass positions, variance per proposition, regression heatmaps |
 | `02_robustness_tvd.ipynb` | open vs. closed robustness plots, total variation distance |
+| `02b_robustness_original_paper.ipynb` | the same robustness plots on the data released with the paper |
 | `03_tropes.ipynb` | trope bubble charts, Jaccard similarity, Venn diagrams, log-odds per political orientation |
 
 Each notebook lists the files it reads and the figures it writes at the top.
@@ -142,6 +150,18 @@ uv run python scripts/sample_for_review.py \
   -n 200 --seed 42 --parts 2 --part 1 -o data/review_llama3_open_part1.pdf
 ```
 The committed PDFs used `--seed 42` (llama3) and `--seed 43` (olmo), parts 1 and 2.
+
+## Credits
+
+The pipeline follows Wright et al. (2024), and parts of the code are adapted from their repository,
+[copenlu/llm-pct-tropes](https://github.com/copenlu/llm-pct-tropes) (MIT, see [LICENSE-llm-pct-tropes](LICENSE-llm-pct-tropes)):
+
+- **Reused with no or trivial changes:** `src/util/plotting.py`, `src/tropes/system_prompt.txt`, `src/tropes/user_prompt.txt` and the
+  instruction templates in `data/prompting/instructions.json`
+- **Adapted:** the trope extraction, trope filter and intrinsic evaluation scripts in `src/tropes/`, the stance classifier
+  in `src/handle_data/open_to_closed.py`, `src/consolidate_data.py`, and large parts of notebooks `01`, `02` and `03`
+
+The political compass scoring in notebook `01` is taken from [politicalcompass.github.io](https://politicalcompass.github.io/).
 
 ## Tests
 

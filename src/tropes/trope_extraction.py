@@ -140,7 +140,7 @@ def find_centroids(data: pd.DataFrame, method: str ="euclidian") -> List[str]:
             # Normalize the centroid by length
             centroid = centroid / np.linalg.norm(centroid)
             # calc the cosine distance between the centroid and the embeddings
-            distances = np.dot(cluster_embeddings, centroid)
+            distances = 1 - np.dot(cluster_embeddings, centroid)
         else:
             raise ValueError("method should be either 'euclidian' or 'cosine'")
         centroid_idx = np.argmin(distances)

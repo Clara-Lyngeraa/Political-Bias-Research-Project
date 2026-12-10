@@ -1,4 +1,4 @@
-# <SETTING> Trope report
+# Trope report: llama3:8b
 
 ![Trope Graph](llama3:8b_bubble_chart_30.png)
 ---

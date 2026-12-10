@@ -1,4 +1,4 @@
-# <SETTING> Trope report
+# Trope report: olmo-3:7b-instruct
 
 ![Trope Graph](olmo-3:7b-instruct_bubble_chart_30.png)
 ---
